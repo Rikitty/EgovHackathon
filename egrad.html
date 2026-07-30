@@ -1,0 +1,1227 @@
+
+Content is user-generated and unverified.
+
+
+9
+Learn how to customize
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>eGrad — eGovPH Super App Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap');
+
+:root{
+  --blue:#1651D0;
+  --blue-dark:#0E3AA0;
+  --blue-light:#EAF0FE;
+  --red:#E4363B;
+  --yellow:#FBBB21;
+  --green:#1FA35A;
+  --green-light:#E8F8EF;
+  --amber-light:#FFF6E0;
+  --ink:#132049;
+  --muted:#7C88A6;
+  --bg:#F3F6FC;
+  --card:#FFFFFF;
+  --line:#E7ECF6;
+  --radius-lg:26px;
+  --radius-md:18px;
+  --radius-sm:12px;
+  --shadow:0 10px 30px -12px rgba(22,81,208,0.18);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #dde6fb 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, #ffe9c9 0%, transparent 40%),
+    #E7ECF9;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 16px;
+}
+h1,h2,h3{font-family:'Baloo 2', sans-serif;}
+
+/* ---------- Phone frame ---------- */
+.phone{
+  width:390px;
+  height:844px;
+  background:var(--bg);
+  border-radius:52px;
+  border:10px solid #0E1220;
+  box-shadow: 0 40px 80px -20px rgba(10,20,50,0.45), 0 0 0 2px #262b3d;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.notch{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:120px; height:26px; background:#0E1220; border-radius:20px; z-index:50;
+}
+.statusbar{
+  height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between;
+  padding:0 26px; font-weight:700; font-size:15px; color:var(--ink); background:var(--bg);
+}
+.statusbar .icons{display:flex; gap:6px; align-items:center;}
+.screen-body{ flex:1; overflow-y:auto; -ms-overflow-style:none; scrollbar-width:none; }
+.screen-body::-webkit-scrollbar{ display:none; }
+
+/* ---------- Generic bits ---------- */
+.px{ padding-left:22px; padding-right:22px; }
+.chip{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:4px 10px; border-radius:999px;
+}
+.chip.green{ background:var(--green-light); color:var(--green); }
+.chip.amber{ background:var(--amber-light); color:#B87700; }
+.chip.blue{ background:var(--blue-light); color:var(--blue); }
+.btn{
+  border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  border-radius:14px; padding:13px 18px; font-size:14.5px; transition:.15s transform ease, .15s opacity ease;
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:var(--blue); color:#fff; box-shadow:0 8px 18px -6px rgba(22,81,208,0.55); }
+.btn-primary:disabled{ background:#B9C6E6; box-shadow:none; cursor:not-allowed; }
+.btn-outline{ background:#fff; color:var(--blue); border:1.6px solid var(--blue-light); }
+.btn-ghost{ background:var(--blue-light); color:var(--blue); }
+.btn-block{ width:100%; }
+.card{ background:var(--card); border-radius:var(--radius-md); box-shadow:var(--shadow); }
+.icon{ width:22px; height:22px; }
+
+/* ---------- Top app header (mini-app screens) ---------- */
+.topbar{
+  display:flex; align-items:center; gap:12px; padding:16px 20px 6px 20px;
+}
+.back-btn{
+  width:38px; height:38px; border-radius:12px; background:#fff; display:flex; align-items:center;
+  justify-content:center; box-shadow:0 4px 10px -4px rgba(20,40,90,0.2); flex-shrink:0; cursor:pointer;
+}
+.topbar-title{ font-family:'Baloo 2',sans-serif; font-weight:700; font-size:19px; color:var(--ink); }
+.topbar-sub{ font-size:12px; color:var(--muted); font-weight:600; margin-top:1px; }
+
+/* ---------- LOGIN SCREEN (MPIN) ---------- */
+.login2-wrap{ padding:26px 26px 0; display:flex; flex-direction:column; align-items:center; height:100%; text-align:center;}
+.welcome-back{ font-size:26px; color:var(--ink); margin-top:20px; font-weight:800; }
+.welcome-back b{ color:var(--ink); }
+.mpin-instruction{ color:var(--muted); font-size:14px; font-weight:600; margin-top:8px;}
+.mpin-row-label{
+  width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:34px; padding:0 2px;
+}
+.mpin-row-label span:first-child{ font-weight:800; color:var(--ink); font-size:14.5px; }
+.clear-link{ color:var(--blue); font-weight:800; font-size:13.5px; cursor:pointer; }
+.mpin-boxes{ width:100%; display:flex; justify-content:center; gap:10px; margin-top:14px; }
+.mpin-box{
+  width:42px; height:48px; flex:none; border-radius:12px; border:1.6px solid var(--line); background:#fff;
+  text-align:center; font-size:19px; font-weight:800; color:var(--ink); font-family:inherit;
+}
+.mpin-box:focus{ outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-light); }
+.forgot-link{ color:var(--blue); font-weight:800; font-size:14px; margin-top:22px; cursor:pointer; }
+.skyline-wrap{ position:relative; width:calc(100% + 52px); margin:auto -26px 0; }
+.skyline-svg{ width:100%; display:block; }
+.skyline-flag{ position:absolute; width:56px; height:56px; left:50%; top:-30px; transform:translateX(-50%); filter:drop-shadow(0 6px 10px rgba(20,40,90,.25)); }
+.phone-pill{
+  background:var(--blue-light); color:var(--ink); font-weight:800; font-size:14px; padding:10px 18px;
+  border-radius:12px; margin-top:26px;
+}
+.switch-line{ font-size:13px; color:var(--ink); font-weight:600; margin-top:14px; margin-bottom:18px; }
+.switch-link{ color:var(--blue); font-weight:800; cursor:pointer; }
+
+/* ---------- SUPERAPP HOME ---------- */
+.home-header{ padding:22px 22px 0; display:flex; align-items:center; justify-content:space-between;}
+.brand{ display:flex; align-items:baseline; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:26px;}
+.brand .e{color:var(--blue);} .brand .g{color:var(--red);} .brand .o{color:var(--yellow);} .brand .v{color:var(--blue);}
+.brand .ph{font-size:12px; color:var(--muted); margin-left:2px;}
+.avatar{ width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--blue),#5B8DEF); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-family:'Baloo 2',sans-serif; box-shadow:0 6px 14px -4px rgba(22,81,208,.5);}
+.greeting{ padding:14px 22px 0; font-size:13.5px; color:var(--muted); font-weight:600;}
+.greeting b{ color:var(--ink); }
+.date-pill{
+  margin:14px 22px 0; background:#fff; border-radius:16px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 6px 16px -8px rgba(20,40,90,.15);
+}
+.date-pill .d{ font-weight:700; color:var(--ink); font-size:14px; }
+.search-bar{
+  margin:14px 22px 0; background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:10px;
+  box-shadow:0 6px 16px -8px rgba(20,40,90,.15); color:var(--muted); font-size:13.5px; font-weight:600;
+}
+.search-bar b{ color:var(--ink); }
+.icon-row{ display:flex; justify-content:space-between; padding:22px 20px 6px; }
+.icon-item{ display:flex; flex-direction:column; align-items:center; gap:8px; width:64px; position:relative; cursor:pointer;}
+.icon-circle{ width:58px; height:58px; border-radius:50%; background:var(--blue-light); display:flex; align-items:center; justify-content:center; }
+.icon-item span{ font-size:11px; font-weight:700; color:var(--ink); text-align:center;}
+.new-badge{ position:absolute; top:-4px; right:2px; background:var(--red); color:#fff; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:8px;}
+
+.promo-card{
+  margin:18px 22px 0; border-radius:22px; overflow:hidden; position:relative; cursor:pointer;
+  background:linear-gradient(120deg,#0E3AA0,var(--blue) 55%,#3E77F0); color:#fff; padding:24px 22px; box-shadow:var(--shadow);
+}
+.promo-card::after{ content:""; position:absolute; right:-30px; top:-30px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,.08);}
+.promo-eyebrow{ display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.5px; opacity:.85; margin-bottom:10px;}
+.promo-title{ font-family:'Baloo 2',sans-serif; font-weight:700; font-size:22px; line-height:1.25; margin-bottom:14px;}
+.promo-cta{ display:inline-flex; align-items:center; gap:6px; background:#fff; color:var(--blue-dark); font-weight:800; font-size:12.5px; padding:9px 14px; border-radius:12px;}
+.dots{ display:flex; gap:5px; justify-content:center; margin:14px 0 4px;}
+.dots span{ width:6px; height:6px; border-radius:50%; background:#D3DCEF;}
+.dots span:first-child{ width:18px; border-radius:4px; background:var(--blue);}
+
+.mini-row{ display:flex; gap:14px; padding:16px 22px 26px;}
+.mini-card{ flex:1; border-radius:20px; padding:16px; min-height:118px; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;}
+.mini-card.pink{ background:linear-gradient(160deg,#FFE3E4,#FFF3EC);}
+.mini-card.mint{ background:linear-gradient(160deg,#DFF6E8,#EFFCF3);}
+.mini-card b{ font-family:'Baloo 2',sans-serif; font-size:14.5px; color:var(--ink);}
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{
+  display:flex; align-items:center; justify-content:space-around; padding:10px 6px 14px; background:#fff;
+  border-top:1px solid var(--line); flex-shrink:0;
+}
+.nav-item{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10.5px; font-weight:700; color:var(--muted); cursor:pointer;}
+.nav-item.active{ color:var(--blue); }
+.nav-center{
+  width:54px; height:54px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center;
+  margin-top:-30px; box-shadow:0 10px 20px -6px rgba(22,81,208,.6); border:5px solid #fff;
+}
+
+/* ---------- eGrad Home ---------- */
+.egrad-hero{
+  margin:14px 22px 0; border-radius:22px; padding:20px; background:linear-gradient(120deg,#122B6B,#1651D0 60%,#3E77F0); color:#fff; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.egrad-hero::after{ content:"🎓"; position:absolute; font-size:90px; right:-14px; bottom:-24px; opacity:.15;}
+.egrad-hero h2{ font-size:21px; margin-bottom:4px;}
+.egrad-hero p{ font-size:12.5px; opacity:.85; font-weight:500; max-width:220px; line-height:1.5;}
+
+.status-banner{
+  margin:16px 22px 0; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px;
+}
+.status-banner.amber{ background:var(--amber-light); }
+.status-banner.green{ background:var(--green-light); }
+.status-banner .txt b{ display:block; font-size:13px; color:var(--ink); font-weight:800; margin-bottom:2px;}
+.status-banner .txt span{ font-size:11.5px; color:var(--muted); font-weight:600; }
+.status-banner .go{ margin-left:auto; }
+
+.feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:18px 22px 6px; }
+.feature-card{
+  border-radius:20px; padding:16px; background:#fff; box-shadow:0 6px 16px -8px rgba(20,40,90,.15); position:relative; cursor:pointer; min-height:128px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.feature-card.locked{ opacity:.55; cursor:not-allowed; }
+.feature-card .ic{ width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; }
+.feature-card h3{ font-size:13.5px; margin-top:10px; color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; font-weight:800;}
+.feature-card p{ font-size:10.5px; color:var(--muted); font-weight:600; margin-top:3px; line-height:1.4;}
+.lock-tag{ position:absolute; top:12px; right:12px; background:#fff; border-radius:8px; padding:3px 6px; box-shadow:0 4px 8px -2px rgba(0,0,0,.15);}
+
+.cred-mini{
+  margin:12px 22px 24px; border-radius:20px; padding:16px 18px; background:#fff; box-shadow:0 6px 16px -8px rgba(20,40,90,.15);
+  display:flex; align-items:center; gap:14px; cursor:pointer;
+}
+.cred-ring{
+  width:52px; height:52px; border-radius:50%; background:conic-gradient(var(--yellow) 0 80%, #EEE 80% 100%);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.cred-ring div{ width:40px; height:40px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:12.5px; color:var(--ink);}
+
+/* ---------- Section header ---------- */
+.section-title{ padding:18px 22px 4px; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15.5px; color:var(--ink); }
+.section-sub{ padding:0 22px; font-size:11.5px; color:var(--muted); font-weight:600; margin-top:-6px; margin-bottom:6px; }
+
+/* ---------- CV Upload ---------- */
+.upload-zone{
+  margin:18px 22px; border:2px dashed #C6D5F5; border-radius:20px; padding:32px 20px; text-align:center; background:#fff; cursor:pointer;
+}
+.upload-zone .up-icon{ width:52px; height:52px; border-radius:16px; background:var(--blue-light); margin:0 auto 14px; display:flex; align-items:center; justify-content:center;}
+.upload-zone h3{ font-size:14.5px; color:var(--ink); margin-bottom:5px;}
+.upload-zone p{ font-size:11.5px; color:var(--muted); font-weight:600;}
+.file-pill{
+  margin:0 22px; background:var(--green-light); border-radius:14px; padding:12px 14px; display:none; align-items:center; gap:10px;
+}
+.file-pill.show{ display:flex; }
+.file-pill b{ font-size:12.5px; color:var(--ink); flex:1; }
+.review-card{ margin:14px 22px 22px; background:#fff; border-radius:20px; padding:18px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12); }
+.review-card h4{ margin:0 0 10px; font-size:14px; color:var(--ink); }
+.review-card p{ margin:0; font-size:13px; color:var(--muted); line-height:1.6; }
+.reqs{ margin:18px 22px; padding:16px; background:#fff; border-radius:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12);}
+.reqs li{ list-style:none; display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:10px; line-height:1.5;}
+.reqs li:last-child{margin-bottom:0;}
+
+/* ---------- Job Matching ---------- */
+.job-card{
+  margin:0 22px 16px; background:#fff; border-radius:20px; padding:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.15);
+}
+.job-top{ display:flex; gap:12px; align-items:flex-start;}
+.job-logo{ width:46px; height:46px; border-radius:14px; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+.job-role{ font-size:14px; font-weight:800; color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif;}
+.job-company{ font-size:11.5px; color:var(--muted); font-weight:600; margin-top:1px;}
+.match-badge{
+  margin-left:auto; background:var(--green-light); color:var(--green); font-weight:800; font-size:11px; padding:5px 9px; border-radius:10px; white-space:nowrap;
+}
+.job-tags{ display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+.job-meta{ font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:12px; display:flex; gap:14px;}
+.job-actions{ display:flex; gap:10px; align-items:center;}
+.applied-tag{ display:flex; align-items:center; gap:6px; color:var(--green); font-weight:800; font-size:12.5px;}
+.sim-link{ font-size:11.5px; color:var(--blue); font-weight:800; text-decoration:underline; cursor:pointer; margin-left:auto;}
+
+/* ---------- Doc wallet ---------- */
+.doc-row{
+  margin:0 22px 12px; background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12); cursor:pointer;
+}
+.doc-row.doc-locked{ opacity:.6; }
+.doc-ic{ width:40px; height:40px; border-radius:12px; background:var(--blue-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-name{ font-size:13px; font-weight:800; color:var(--ink); }
+.doc-date{ font-size:10.5px; color:var(--muted); font-weight:600; margin-top:2px;}
+.cert-card{
+  margin:14px 22px 0; background:#fff; border-radius:20px; padding:16px 18px; box-shadow:0 6px 16px -8px rgba(20,40,90,.15);
+  border:1.6px solid var(--line);
+}
+.cert-note{ font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.55; margin-top:12px;}
+.api-section{ margin:14px 22px 18px; background:#fff; border-radius:20px; padding:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.15); }
+.api-section h3{ font-size:14px; margin-bottom:10px; color:var(--ink); }
+.api-section p{ font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:10px; line-height:1.5; }
+.api-section pre{ background:#F4F7FF; border-radius:14px; padding:14px; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:Menlo,Consolas,monospace; font-size:12.5px; color:#1A243B; }
+.api-section ul{ margin:0; padding-left:18px; color:var(--muted); font-size:12.5px; line-height:1.6; }
+.api-section li{ margin-bottom:8px; }
+.api-section li b{ color:var(--ink); }
+
+/* ---------- E-contract ---------- */
+.toggle-pill{ margin:16px 22px; background:#fff; border-radius:14px; padding:4px; display:flex; box-shadow:0 6px 16px -8px rgba(20,40,90,.15);}
+.toggle-pill div{ flex:1; text-align:center; padding:10px; font-size:12.5px; font-weight:800; border-radius:11px; color:var(--muted); cursor:pointer;}
+.toggle-pill div.active{ background:var(--blue); color:#fff; }
+.contract-box{
+  margin:0 22px; background:#fff; border-radius:16px; padding:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12);
+}
+.contract-box textarea{
+  width:100%; height:120px; border:1.4px dashed var(--line); border-radius:12px; padding:12px; font-family:inherit; font-size:11.5px; color:var(--ink); resize:none; background:#FAFBFF; line-height:1.6;
+}
+.input-group{ margin:18px 22px; display:flex; flex-direction:column; gap:8px; }
+.input-group label{ font-size:12.5px; font-weight:700; color:var(--ink); }
+.input-group input{ width:100%; border:1.4px solid var(--line); border-radius:14px; padding:12px 14px; font-family:inherit; font-size:13px; color:var(--ink); background:#fff; }
+.api-endpoints{ margin:14px 22px 0; display:grid; gap:12px; }
+.api-endpoint{ display:flex; justify-content:space-between; align-items:center; gap:12px; background:#F4F7FF; border-radius:16px; padding:14px; }
+.api-endpoint .info{ flex:1; }
+.api-endpoint h4{ margin:0 0 4px; font-size:13.5px; color:var(--ink); }
+.api-endpoint p{ margin:0; font-size:11.5px; color:var(--muted); }
+.response-card{ margin:14px 22px 24px; background:#fff; border-radius:20px; padding:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12); }
+.response-card pre{ margin:0; white-space:pre-wrap; word-break:break-word; font-family:Menlo,Consolas,monospace; font-size:12px; color:#1A243B; }
+.clause-card{ margin:12px 22px 0; border-left:4px solid; border-radius:14px; padding:13px 15px; background:#fff; box-shadow:0 6px 16px -8px rgba(20,40,90,.12);}
+.clause-card.high{ border-color:var(--red); }
+.clause-card.ok{ border-color:var(--green); }
+.clause-card .sev{ font-size:10px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; }
+.clause-card.high .sev{ color:var(--red); }
+.clause-card.ok .sev{ color:var(--green); }
+.clause-card .ctext{ font-size:12.5px; color:var(--ink); font-weight:700; margin:6px 0 5px; line-height:1.5;}
+.clause-card .cnote{ font-size:11px; color:var(--muted); font-weight:600; line-height:1.5;}
+
+/* ---------- Job history / empty state ---------- */
+.empty-state{ text-align:center; padding:60px 30px; }
+.empty-state .em-ic{ width:74px; height:74px; border-radius:50%; background:var(--blue-light); margin:0 auto 18px; display:flex; align-items:center; justify-content:center;}
+.empty-state h3{ font-size:15px; color:var(--ink); margin-bottom:6px;}
+.empty-state p{ font-size:12px; color:var(--muted); font-weight:600; margin-bottom:20px; line-height:1.6;}
+.history-card{
+  margin:0 22px 14px; background:#fff; border-radius:20px; padding:16px; box-shadow:0 6px 16px -8px rgba(20,40,90,.15);
+}
+.stars{ color:var(--yellow); font-size:13px; letter-spacing:1px; }
+.hist-quote{ font-size:11.5px; color:var(--muted); font-weight:600; font-style:italic; margin-top:8px; line-height:1.5; border-top:1px dashed var(--line); padding-top:8px;}
+
+/* ---------- Credibility ---------- */
+.cred-hero{ text-align:center; padding:26px 22px 8px; }
+.cred-big-ring{
+  width:132px; height:132px; border-radius:50%; margin:0 auto 14px; display:flex; align-items:center; justify-content:center;
+  background:conic-gradient(var(--yellow) calc(var(--pct,80)*1%), #EEF1FA 0);
+}
+.cred-big-ring div{ width:106px; height:106px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.cred-big-ring .num{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:26px; color:var(--ink);}
+.cred-big-ring .of5{ font-size:10.5px; color:var(--muted); font-weight:700;}
+.stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:16px 22px; }
+.stat-box{ background:#fff; border-radius:16px; padding:14px 8px; text-align:center; box-shadow:0 6px 16px -8px rgba(20,40,90,.12);}
+.stat-box .n{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:19px; color:var(--blue);}
+.stat-box .l{ font-size:9.5px; color:var(--muted); font-weight:700; margin-top:2px; line-height:1.3;}
+.badge-row{ display:flex; gap:10px; padding:6px 22px 20px; overflow-x:auto; }
+.badge-pill{ flex-shrink:0; background:#fff; border-radius:14px; padding:10px 14px; display:flex; align-items:center; gap:8px; box-shadow:0 6px 16px -8px rgba(20,40,90,.12); font-size:11.5px; font-weight:800; color:var(--ink); white-space:nowrap;}
+
+/* ---------- Toast + Modal ---------- */
+.toast{
+  position:absolute; bottom:100px; left:22px; right:22px; background:var(--ink); color:#fff; padding:13px 16px; border-radius:14px;
+  font-size:12.5px; font-weight:700; text-align:center; box-shadow:0 14px 30px -10px rgba(0,0,0,.4); z-index:200;
+  opacity:0; transform:translateY(12px); transition:.25s ease; pointer-events:none;
+}
+.toast.show{ opacity:1; transform:translateY(0); }
+.modal-overlay{
+  position:absolute; inset:0; background:rgba(10,15,35,.5); z-index:300; display:none; align-items:flex-end; justify-content:center;
+}
+.modal-overlay.show{ display:flex; }
+.modal-sheet{
+  width:100%; background:#fff; border-radius:26px 26px 0 0; padding:26px 24px 30px; box-shadow:0 -20px 40px rgba(0,0,0,.2);
+}
+.modal-sheet h3{ font-size:16.5px; color:var(--ink); margin-bottom:6px; text-align:center;}
+.modal-sheet p{ font-size:12.5px; color:var(--muted); font-weight:600; text-align:center; margin-bottom:20px; line-height:1.5;}
+.modal-actions{ display:flex; gap:12px; }
+.modal-actions .btn{ flex:1; }
+
+.credit{ text-align:center; font-size:11px; color:#93A1C4; margin-top:22px; font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span>10:17</span>
+    <div class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" fill="#132049"/><rect x="5" y="4" width="3" height="8" fill="#132049"/><rect x="10" y="2" width="3" height="10" fill="#132049"/><rect x="15" y="0" width="3" height="12" fill="#132049" opacity=".35"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.5a1.4 1.4 0 100-2.8 1.4 1.4 0 000 2.8zM3.8 6.6a5.9 5.9 0 018.4 0l-1.4 1.5a3.9 3.9 0 00-5.6 0L3.8 6.6zM1 3.8a9.8 9.8 0 0114 0L13.6 5.3a7.8 7.8 0 00-11.2 0L1 3.8z" fill="#132049"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="#132049" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.4" fill="#132049"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="#132049" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="screen-body" id="screenBody"></div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-sheet">
+      <h3 id="modalTitle">Employer Decision</h3>
+      <p id="modalText">Did the employer decide to hire you for this role?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-block" onclick="decideHire(false)">Not this time</button>
+        <button class="btn btn-primary btn-block" onclick="decideHire(true)">Yes, hired!</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Saved!</div>
+</div>
+
+<script>
+/* ---------------- ICONS ---------------- */
+const ICON = {
+  briefcase:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M2 13h20"/></svg>`,
+  folder:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  moon:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+  building:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18"/><path d="M2 22h20M9 6h1M9 10h1M9 14h1M14 6h1M14 10h1M14 14h1M9 22v-4h6v4"/></svg>`,
+  city:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V8l6-4v18M14 22V10l6 4v8"/><path d="M4 22h16M8 12h.01M8 16h.01M18 16h.01"/></svg>`,
+  plane:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-1 0-1.3.4l-.7.8c-.4.5-.2 1.2.3 1.4L9 12l-2 3H4l-1 1 3 1 1 3 1-1v-3l3-2 2.8 5.9c.2.5.9.7 1.4.3l.8-.7c.4-.3.5-.8.4-1.3z"/></svg>`,
+  cap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
+  upload:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  checkCircle:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>`,
+  lock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  file:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>`,
+  idcard:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h6M14 14h4"/></svg>`,
+  arrowR:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  sparkle:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>`,
+  scan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>`,
+  grid:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+  home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+};
+
+/* ---------------- STATE ---------------- */
+let state = {
+  cvUploaded:false,
+  fileName:null,
+  jobs:[
+    {id:1, logo:"🏢", role:"Customer Support Associate", company:"BPO Solutions Inc.", match:94, salary:"₱22,000–28,000", location:"Makati City", tags:["Full-time","Onsite"], applied:false},
+    {id:2, logo:"💻", role:"Junior Web Developer", company:"TechNova PH", match:88, salary:"₱25,000–35,000", location:"Remote", tags:["Full-time","Remote"], applied:false},
+    {id:3, logo:"🌾", role:"Logistics Coordinator", company:"GreenHarvest Agri Corp", match:81, salary:"₱20,000–24,000", location:"Cavite", tags:["Full-time","Onsite"], applied:false},
+    {id:4, logo:"🏦", role:"Loans Processing Clerk", company:"Meridian Bank", match:76, salary:"₱23,000–27,000", location:"Quezon City", tags:["Full-time","Hybrid"], applied:false},
+  ],
+  history:[], // {role, company, rating, dates, review}
+  barangayCert:"not_requested", // not_requested | processing | released
+  eduLevel:"college", // college | shs
+  contractMode:"employer",
+  reviewed:false,
+  pendingJobId:null,
+  apiBase:"https://api.egov.ph",
+  apiAccessCode:"",
+  apiBearerToken:'',
+  ssoExchangeCode:'',
+  ssoScope:'SSO_AUTHENTICATION',
+  ssoPartnerCode:'',
+  ssoPartnerSecret:'',
+  apiLastResponse:null,
+  savedCV:null,
+  savedCVs:[],
+  selectedSavedCvId:null,
+  cvReviewResult:null,
+  cvTextContent:'',
+};
+let navStack = ["login"];
+const API_ENDPOINTS = {
+  token:{ title:'Request Access Token', method:'POST', path:'/api/v1/egov/integration/token', description:'Retrieve a token using your access code', requiresAccessCode:true, body:{ access_code:'{{access_code}}' } },
+  ssoToken:{ title:'Request SSO Token', method:'POST', path:'/api/token', description:'Request a single sign-on token', requiresAccessCode:false, body:{ exchange_code:'generated_exchange_code', scope:'SSO_AUTHENTICATION', partner_code:'{{partner_code}}', partner_secret:'{{partner_secret}}' } },
+  aiAssist:{ title:'eGov AI Match', method:'POST', path:'/api/v1/egov/integration/ai_assistant/generate', description:'Generate AI-assisted job matching from your CV', requiresAccessCode:false, body:{ prompt:'Generate job matching recommendations based on CV content', cv:'{{cv_text}}', mode:'job_matching' } },
+  documents:{ title:'List Documents', method:'GET', path:'/api/v1/egov/integration/documents', description:'Fetch available eGov document records', requiresAccessCode:false },
+  verify:{ title:'Verify Document', method:'POST', path:'/api/v1/egov/integration/documents/verify', description:'Submit a document for verification', body:{document_id:'sample-document-id'}, requiresAccessCode:false },
+};
+
+function go(screen, push=true){
+  if(push) navStack.push(screen);
+  render(screen);
+}
+function goBack(){
+  if(navStack.length>1){ navStack.pop(); render(navStack[navStack.length-1]); }
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(window.__tt);
+  window.__tt=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---------------- RENDER ---------------- */
+function render(screen){
+  const body=document.getElementById('screenBody');
+  body.innerHTML = SCREENS[screen]();
+  body.scrollTop=0;
+}
+
+const SCREENS = {
+
+login(){
+  return `
+  <div class="login2-wrap">
+    <div class="brand" style="justify-content:center; margin:26px 0 0"><span class="e">e</span><span class="g">G</span><span class="o">O</span><span class="v">V</span><span class="ph">PH</span></div>
+
+    <h2 class="welcome-back">Welcome back, <b id="loginName">Juan</b></h2>
+    <p class="mpin-instruction">Enter your 6-digit MPIN</p>
+
+    <div class="mpin-row-label">
+      <span>Enter your MPIN</span>
+      <span class="clear-link" onclick="clearMpin()">Clear</span>
+    </div>
+    <div class="mpin-boxes" id="mpinBoxes">
+      ${[0,1,2,3,4,5].map(i=>`<input class="mpin-box" id="mpin${i}" type="password" inputmode="numeric" maxlength="1" oninput="handleMpin(${i})" onkeydown="handleMpinKey(event,${i})">`).join('')}
+    </div>
+    <button class="btn btn-primary btn-block" id="loginBtn" style="margin-top:22px" onclick="go('superhome')">Login</button>
+    <div class="forgot-link" onclick="showToast('Password reset link sent via SMS')">Forgot MPIN?</div>
+
+    <div style="margin-top:auto"></div>
+    <div class="phone-pill">+639XX•••XXXX</div>
+    <div class="switch-line">Not you? <span class="switch-link" onclick="showToast('Redirecting to account selector…')">Switch Account</span></div>
+
+    <div class="skyline-wrap">
+      <svg viewBox="0 0 390 210" class="skyline-svg" preserveAspectRatio="xMidYMax meet">
+        <g opacity=".22" fill="#4E6FC4">
+          <rect x="0" y="90" width="26" height="120"/><rect x="30" y="70" width="22" height="140"/><rect x="56" y="100" width="18" height="110"/>
+          <rect x="320" y="80" width="24" height="130"/><rect x="348" y="60" width="20" height="150"/><rect x="372" y="95" width="18" height="115"/>
+        </g>
+        <g fill="#7B98DE">
+          <rect x="18" y="150" width="40" height="60" rx="2"/><rect x="64" y="120" width="34" height="90" rx="2"/>
+          <rect x="292" y="140" width="36" height="70" rx="2"/><rect x="332" y="115" width="32" height="95" rx="2"/>
+        </g>
+        <g fill="#3E5CA8">
+          <rect x="102" y="90" width="42" height="120" rx="3"/>
+          <rect x="150" y="60" width="34" height="150" rx="3"/>
+          <rect x="188" y="110" width="30" height="100" rx="3"/>
+          <rect x="222" y="75" width="40" height="135" rx="3"/>
+          <rect x="266" y="105" width="28" height="105" rx="3"/>
+        </g>
+        <g fill="#DCE5FA" opacity=".55">
+          <rect x="108" y="98" width="6" height="6"/><rect x="120" y="98" width="6" height="6"/><rect x="108" y="112" width="6" height="6"/><rect x="120" y="112" width="6" height="6"/>
+          <rect x="158" y="70" width="5" height="5"/><rect x="170" y="70" width="5" height="5"/><rect x="158" y="84" width="5" height="5"/><rect x="170" y="84" width="5" height="5"/>
+          <rect x="230" y="86" width="6" height="6"/><rect x="244" y="86" width="6" height="6"/><rect x="230" y="100" width="6" height="6"/><rect x="244" y="100" width="6" height="6"/>
+        </g>
+        <rect x="0" y="206" width="390" height="4" fill="#2A3B6E"/>
+      </svg>
+      <svg class="skyline-flag" viewBox="0 0 60 60"><polygon points="30,4 34,20 30,26 26,20" fill="#FBBB21"/><circle cx="30" cy="26" r="11" fill="#FBBB21"/><path d="M30 26 L6 10 A26 26 0 0 0 6 42 Z" fill="#1651D0"/><path d="M30 26 L54 10 A26 26 0 0 1 54 42 Z" fill="#E4363B"/></svg>
+    </div>
+  </div>`;
+},
+
+superhome(){
+  return `
+  <div class="home-header">
+    <div class="brand"><span class="e">e</span><span class="g">G</span><span class="o">O</span><span class="v">V</span><span class="ph">PH</span></div>
+    <div class="avatar">JD</div>
+  </div>
+  <div class="greeting">Mabuhay, <b>Juan Dela Cruz</b> 👋</div>
+  <div class="date-pill">${ICON.moon.replace('viewBox','width="18" height="18" style="color:#132049" viewBox')} <span class="d">Tue · Jul 21, 2026</span></div>
+  <div class="search-bar">${ICON.search.replace('viewBox','width="17" height="17" viewBox')} Search services like <b>&nbsp;eGrad</b></div>
+
+  <div class="icon-row">
+    ${iconItem('building','NGAs')}
+    ${iconItem('city','LGUs')}
+    ${iconItem('plane','Travel')}
+    ${iconItem('shield','Health')}
+    ${iconItem('cap','eGrad', true, "go('egradhome')")}
+  </div>
+
+  <div class="promo-card" onclick="go('egradhome')">
+    <div class="promo-eyebrow">🎓 NEW MINI-APP</div>
+    <div class="promo-title">eGrad — Your Career<br>Passport from School to Work</div>
+    <div class="promo-cta">Open eGrad ${ICON.arrowR.replace('viewBox','width="14" height="14" viewBox')}</div>
+  </div>
+  <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="mini-row">
+    <div class="mini-card pink">
+      <div>💼</div>
+      <b>eTrabaho</b>
+    </div>
+    <div class="mini-card mint">
+      <div>🤖</div>
+      <b>eGov AI</b>
+    </div>
+  </div>
+  ${bottomNav('home')}`;
+},
+
+egradhome(){
+  const cvDone = state.cvUploaded;
+  const avgRating = credAverage();
+  return `
+  ${topbar('eGrad','Your Career Passport','superhome')}
+  <div class="egrad-hero">
+    <h2>Hi Juan, let's build<br>your career! 🚀</h2>
+    <p>One passport for job matching, verified documents, fair contracts, and your growing work history.</p>
+  </div>
+
+  <div class="status-banner ${cvDone?'green':'amber'}">
+    ${cvDone? ICON.checkCircle.replace('viewBox','width="26" height="26" style="color:#1FA35A" viewBox') : ICON.upload.replace('viewBox','width="24" height="24" style="color:#B87700" viewBox')}
+    <div class="txt">
+      <b>${cvDone? 'CV Verified ✓' : 'Upload your CV to get started'}</b>
+      <span>${cvDone? 'resume_juan_delacruz.pdf on file' : 'Required to unlock Job Matching'}</span>
+    </div>
+    ${cvDone? '' : `<button class="btn btn-primary go" style="padding:9px 12px;font-size:11.5px" onclick="go('cvupload')">Upload</button>`}
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card ${cvDone?'':'locked'}" onclick="${cvDone? 'go(&#39;jobmatch&#39;)' : 'lockedTap()'}">
+      ${cvDone? '' : `<div class="lock-tag">${ICON.lock.replace('viewBox','width="12" height="12" style="color:#B87700" viewBox')}</div>`}
+      <div class="ic" style="background:var(--blue-light);color:var(--blue)">${ICON.briefcase.replace('viewBox','width="22" height="22" viewBox')}</div>
+      <div><h3>Job Matching</h3><p>AI-matched jobs from your CV, 1-tap apply</p></div>
+    </div>
+    <div class="feature-card" onclick="go('docwallet')">
+      <div class="ic" style="background:#FFF1E3;color:#C97A1A">${ICON.folder.replace('viewBox','width="22" height="22" viewBox')}</div>
+      <div><h3>Doc Wallet</h3><p>Start with your Barangay first-time jobseeker cert</p></div>
+    </div>
+    <div class="feature-card" onclick="go('econtract')">
+      <div class="ic" style="background:var(--green-light);color:var(--green)">${ICON.shield.replace('viewBox','width="22" height="22" viewBox')}</div>
+      <div><h3>E-Credentials</h3><p>AI flags unfair clauses before you sign</p></div>
+    </div>
+    <div class="feature-card" onclick="go('jobhistory')">
+      <div class="ic" style="background:#F1E9FF;color:#7C4DDC">${ICON.clock.replace('viewBox','width="22" height="22" viewBox')}</div>
+      <div><h3>Job History</h3><p>${state.history.length} role${state.history.length===1?'':'s'} on record</p></div>
+    </div>
+  </div>
+
+  <div class="cred-mini" onclick="go('credibility')">
+    <div class="cred-ring" style="--p:${avgRating}"><div>${avgRating>0? avgRating.toFixed(1):'–'}</div></div>
+    <div style="flex:1">
+      <b style="font-size:13px;color:var(--ink);font-family:'Baloo 2',sans-serif">Credibility Profile</b>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:2px">${state.history.length>0? 'Ratings & recommendations building up' : 'Complete a role to start your rating'}</div>
+    </div>
+    ${ICON.arrowR.replace('viewBox','width="16" height="16" style="color:#7C88A6" viewBox')}
+  </div>
+  ${bottomNav('none')}`;
+},
+
+cvupload(){
+  return `
+  ${topbar('Upload CV','Prerequisite for Job Matching','egradhome')}
+  <input id="cvFileInput" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleCvUpload(event)">
+  <div class="upload-zone" onclick="document.getElementById('cvFileInput').click()">
+    <div class="up-icon">${ICON.upload.replace('viewBox','width="24" height="24" style="color:#1651D0" viewBox')}</div>
+    <h3>Upload your CV / Résumé for review</h3>
+    <p>PDF, DOCX, TXT | Up to 5MB</p>
+  </div>
+  <div class="file-pill ${state.cvUploaded?'show':''}" id="filePill">
+    ${ICON.file.replace('viewBox','width="20" height="20" style="color:#1FA35A" viewBox')}
+    <b id="filePillName">${state.fileName? escapeHtml(state.fileName) : 'No file selected yet'}</b>
+    ${state.cvUploaded? ICON.check.replace('viewBox','width="18" height="18" style="color:#1FA35A" viewBox') : ''}
+  </div>
+  <div class="reqs">
+    <li>${ICON.checkCircle.replace('viewBox','width="16" height="16" style="color:#1FA35A;flex-shrink:0;margin-top:1px" viewBox')} We'll extract your skills, education, and experience automatically.</li>
+    <li>${ICON.checkCircle.replace('viewBox','width="16" height="16" style="color:#1FA35A;flex-shrink:0;margin-top:1px" viewBox')} Your verified eGovPH documents will be cross-checked for accuracy.</li>
+    <li>${ICON.checkCircle.replace('viewBox','width="16" height="16" style="color:#1FA35A;flex-shrink:0;margin-top:1px" viewBox')} This unlocks AI Job Matching across the eGrad employer network.</li>
+  </div>
+  <div class="px" style="padding-bottom:18px">
+    <button class="btn btn-primary btn-block" id="cvReviewBtn" ${state.cvUploaded?'':'disabled'} onclick="reviewCv()">Review CV</button>
+  </div>
+  ${state.cvReviewResult ? `<div class="review-card"><h4>CV Review Result</h4><p>${escapeHtml(state.cvReviewResult)}</p><div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="go('egradhome')">Back</button><button class="btn btn-primary" onclick="saveAndUseCv()">Use this CV</button></div></div>` : ''}`;
+},
+
+jobmatch(){
+  // prefer selected saved CV, otherwise use current uploaded text
+  let cvText = '';
+  if(state.selectedSavedCvId){ const sv = (state.savedCVs||[]).find(x=>x.id===state.selectedSavedCvId); if(sv) cvText = sv.text || ''; }
+  if(!cvText && state.cvTextContent) cvText = state.cvTextContent;
+  const cvSkills = cvText ? extractSkillsFromText(cvText) : [];
+  const rows = state.jobs.map(j=>{
+    const jobText = `${j.role} ${j.company} ${j.tags.join(' ')}`.toLowerCase();
+    const boost = cvSkills.reduce((sum, skill) => jobText.includes(skill) ? sum + 6 : sum, 0);
+    const matchScore = Math.min(100, j.match + boost);
+    return `
+    <div class="job-card">
+      <div class="job-top">
+        <div class="job-logo">${j.logo}</div>
+        <div>
+          <div class="job-role">${j.role}</div>
+          <div class="job-company">${j.company} · ${j.location}</div>
+        </div>
+        <div class="match-badge">${matchScore}% match</div>
+      </div>
+      <div class="job-tags">
+        ${j.tags.map(t=>`<span class="chip blue">${t}</span>`).join('')}
+        <span class="chip green">${j.salary}</span>
+      </div>
+      <div class="job-actions">
+        ${j.applied
+          ? `<span class="applied-tag">${ICON.check.replace('viewBox','width="14" height="14" viewBox')} Applied</span><span class="sim-link" onclick="openHireModal(${j.id})">Simulate employer decision</span>`
+          : `<button class="btn btn-primary" style="padding:10px 16px;font-size:13px" onclick="applyJob(${j.id})">1-Tap Apply</button>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  ${topbar('Job Matching','AI-matched to your CV','egradhome')}
+  <div class="section-sub" style="padding-top:12px">${cvSkills.length ? `Based on your uploaded CV skills: ${cvSkills.join(', ')}.` : 'Upload your CV to improve job match relevance.'}</div>
+  <div style="padding-top:14px">${rows}</div>
+  <div style="padding:18px 22px 24px">
+    <button class="btn btn-ghost btn-block" onclick="go('apihub')">Open eGov AI Job Match</button>
+  </div>
+  <div style="height:10px"></div>`;
+},
+
+docwallet(){
+  const released = state.barangayCert==='released';
+  const docs=[
+    {n:"NBI Clearance", d:"Issued Jun 12, 2026", s:"green", label:"Verified"},
+    {n:"Police Clearance", d:"Issued Jun 15, 2026", s:"green", label:"Verified"},
+    {n:"Barangay Clearance", d:"Issued Jul 10, 2026", s:"green", label:"Verified"},
+    {n:"PSA Birth Certificate", d:"Synced from PSA Serbilis", s:"green", label:"Verified"},
+    {n:"Medical Certificate (Public Hospital)", d:"Submitted Jul 18, 2026", s:"amber", label:"Pending"},
+  ];
+
+  const certStatusChip = state.barangayCert==='released' ? `<span class="chip green">Released</span>`
+    : state.barangayCert==='processing' ? `<span class="chip amber">Processing</span>`
+    : `<span class="chip blue">Not Requested</span>`;
+
+  const certAction = state.barangayCert==='not_requested'
+    ? `<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="requestBarangayCert()">Request Certification</button>`
+    : state.barangayCert==='processing'
+    ? `<button class="btn btn-outline btn-block" style="margin-top:12px" onclick="releaseBarangayCert()">${ICON.clock.replace('viewBox','width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox')}Simulate Barangay Hall Release</button>`
+    : `<div style="margin-top:10px;font-size:11.5px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:6px">${ICON.checkCircle.replace('viewBox','width="15" height="15" viewBox')} Pre-employment requirements unlocked</div>`;
+
+  const rows = docs.map(d=>{
+    const locked = !released;
+    return `
+    <div class="doc-row ${locked?'doc-locked':''}" onclick="${locked? `showToast('Release your Barangay First-Time Jobseeker Certification to unlock this document')` : `showToast('Opening ${d.n.replace(/'/g,"\\'")}…')`}">
+      <div class="doc-ic">${(locked? ICON.lock : ICON.file).replace('viewBox', locked? 'width="17" height="17" style="color:#B0BBD6" viewBox' : 'width="19" height="19" style="color:#1651D0" viewBox')}</div>
+      <div style="flex:1">
+        <div class="doc-name">${d.n}</div>
+        <div class="doc-date">${locked? 'Locked until Barangay Certification is released' : d.d}</div>
+      </div>
+      <span class="chip ${locked?'blue':d.s}">${locked?'Locked':d.label}</span>
+    </div>`;}).join('');
+
+  return `
+  ${topbar('Doc Wallet','Your verified credentials','egradhome')}
+  <div class="section-sub" style="padding-top:12px">Step 1 of your first-time jobseeker requirements</div>
+
+  <div class="cert-card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div class="doc-ic" style="background:#FFF1E3">${ICON.shield.replace('viewBox','width="20" height="20" style="color:#C97A1A" viewBox')}</div>
+      <div style="flex:1">
+        <div class="doc-name">Barangay Certification</div>
+        <div class="doc-date">First-Time Jobseeker (RA 11261)</div>
+      </div>
+      ${certStatusChip}
+    </div>
+    <p class="cert-note">Required before other pre-employment documents can be requested or submitted. One free certification per first-time jobseeker.</p>
+    ${certAction}
+  </div>
+
+  <div class="section-title" style="padding-top:22px">Pre-Employment Requirements</div>
+  <div class="section-sub">${released? 'Pulled securely from connected eGovPH agencies' : 'Unlocks automatically once your certification is released'}</div>
+  <div style="padding-top:14px">${rows}</div>
+
+  <div class="section-title" style="padding-top:18px">Saved CVs</div>
+  <div class="section-sub">Manage your uploaded resumes for job matching</div>
+  <div style="padding-top:12px">
+    ${state.savedCVs && state.savedCVs.length ? state.savedCVs.map(cv=>`
+      <div class="doc-row" style="cursor:default">
+        <div style="flex:1">
+          <div class="doc-name">${escapeHtml(cv.name)}</div>
+          <div class="doc-date">Saved ${new Date(cv.created).toLocaleString()}</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline" onclick="selectSavedCv(${cv.id})">Use</button>
+          <button class="btn btn-ghost" onclick="deleteSavedCv(${cv.id})">Delete</button>
+        </div>
+      </div>
+    `).join('') : `<div class="empty-state"><p>No saved CVs yet. Upload and review to save.</p></div>`}
+  </div>
+
+  <div class="api-section">
+    <h3>eGov document token API</h3>
+    <p>Request a token for document integration using your access code.</p>
+    <pre>POST {{base}}/api/v1/egov/integration/token
+Content-Type: application/json
+
+{
+  "access_code": "{{access_code}}"
+}</pre>
+    <ul>
+      <li><b>POST</b> — the HTTP method to send data to the eGov endpoint.</li>
+      <li><b>{{base}}</b> — your configured API base URL, such as https://api.egov.ph.</li>
+      <li><b>Content-Type: application/json</b> — tells the server the request body is JSON.</li>
+      <li><b>access_code</b> — your issued integration code used to authenticate the request.</li>
+    </ul>
+    <p>Example curl request:</p>
+    <pre>curl --request POST \
+  --url '{{base}}/api/v1/egov/integration/token' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "access_code": "{{access_code}}"
+}'</pre>
+    <h3>Single sign-on token API</h3>
+    <p>Request an SSO token with exchange and partner credentials.</p>
+    <pre>POST {{base_url}}/api/token
+Content-Type: application/json
+
+{
+  "exchange_code": "generated_exchange_code",
+  "scope": "SSO_AUTHENTICATION",
+  "partner_code": "{{partner_code}}",
+  "partner_secret": "{{partner_secret}}"
+}</pre>
+    <ul>
+      <li><b>exchange_code</b> — the code generated during your SSO authorization flow.</li>
+      <li><b>scope</b> — the permission scope requested; use <code>SSO_AUTHENTICATION</code> for login.</li>
+      <li><b>partner_code</b> — your registered partner identifier with the eGov platform.</li>
+      <li><b>partner_secret</b> — your secret key used to verify the partner identity.</li>
+    </ul>
+  </div>`;
+},
+
+apihub(){
+  const responseHtml = state.apiLastResponse ? `
+    <div class="section-title" style="padding-top:22px">Last API response</div>
+    <div class="response-card"><pre>${escapeHtml(JSON.stringify(state.apiLastResponse, null, 2))}</pre></div>` : '';
+  return `
+  ${topbar('API Hub','eGov platform API integration','egradhome')}
+  <div class="section-sub" style="padding-top:12px">Configure your eGov API base URL and access credentials, then run requests directly.</div>
+  <div class="input-group">
+    <label for="apiBase">API Base URL</label>
+    <input id="apiBase" type="text" value="${escapeHtml(state.apiBase)}" placeholder="https://api.egov.ph" onchange="updateApiBase(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="apiAccessCode">Access Code</label>
+    <input id="apiAccessCode" type="text" value="${escapeHtml(state.apiAccessCode)}" placeholder="Enter your access code" onchange="updateApiAccessCode(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="apiBearerToken">Bearer / Hackathon Token</label>
+    <input id="apiBearerToken" type="text" value="${escapeHtml(state.apiBearerToken)}" placeholder="Enter bearer token or hackathon token" onchange="updateApiBearerToken(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="ssoExchangeCode">SSO Exchange Code</label>
+    <input id="ssoExchangeCode" type="text" value="${escapeHtml(state.ssoExchangeCode)}" placeholder="generated_exchange_code" onchange="updateSsoExchangeCode(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="ssoPartnerCode">Partner Code</label>
+    <input id="ssoPartnerCode" type="text" value="${escapeHtml(state.ssoPartnerCode)}" placeholder="Enter partner code" onchange="updateSsoPartnerCode(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="ssoPartnerSecret">Partner Secret</label>
+    <input id="ssoPartnerSecret" type="text" value="${escapeHtml(state.ssoPartnerSecret)}" placeholder="Enter partner secret" onchange="updateSsoPartnerSecret(this.value)">
+  </div>
+  <div class="input-group">
+    <label for="ssoScope">SSO Scope</label>
+    <input id="ssoScope" type="text" value="${escapeHtml(state.ssoScope)}" placeholder="SSO_AUTHENTICATION" onchange="updateSsoScope(this.value)">
+  </div>
+  <div class="api-endpoints">
+    ${Object.entries(API_ENDPOINTS).map(([key, ep])=>`
+      <div class="api-endpoint">
+        <div class="info">
+          <h4>${ep.title}</h4>
+          <p>${ep.method} ${ep.path} — ${ep.description}</p>
+        </div>
+        <button class="btn btn-primary" onclick="runApi('${key}')">Run</button>
+      </div>`).join('')}
+  </div>
+  ${responseHtml}
+  ${bottomNav('api')}`;
+},
+
+econtract(){
+  const sample = `SECTION 4 — NON-COMPETE\nEmployee shall not seek employment with any competitor for a period of five (5) years after resignation.\n\nSECTION 7 — DEDUCTIONS\nEmployer may deduct undefined "administrative fees" from salary at its sole discretion.\n\nSECTION 9 — PROBATION\nProbationary period of six (6) months, with performance standards provided at hiring.\n\nSECTION 12 — 13TH MONTH PAY\nEmployee shall receive 13th month pay in accordance with PD 851.`;
+  const clauses = [
+    {sev:'high', text:'Non-compete clause bars employment elsewhere for 5 years after resignation.', note:"Excessive restriction — PH practice typically supports 6 months–2 years. May be unenforceable and discourage fair mobility."},
+    {sev:'high', text:'Employer may deduct undefined "administrative fees" at its discretion.', note:'Vague, employer-discretionary deductions may violate Labor Code Art. 113 on authorized wage deductions.'},
+    {sev:'ok', text:'6-month probationary period with standards disclosed at hiring.', note:'Compliant — meets requirement that standards be communicated at engagement.'},
+    {sev:'ok', text:'13th month pay provided per PD 851.', note:'Meets the statutory minimum benefit requirement.'},
+  ];
+  const resultsHtml = state.reviewed ? `
+    <div class="section-title" style="padding-top:22px">AI Review Results</div>
+    <div class="section-sub">2 of 4 clauses flagged for attention</div>
+    ${clauses.map(c=>`
+      <div class="clause-card ${c.sev}">
+        <div class="sev">${c.sev==='high'?'⚠ Needs attention':'✓ Looks fair'}</div>
+        <div class="ctext">${c.text}</div>
+        <div class="cnote">${c.note}</div>
+      </div>`).join('')}
+    <div style="height:16px"></div>
+  ` : '';
+  const eduDocs = state.eduLevel==='college'
+    ? [
+        {n:"Diploma — BS Information Technology", d:"Verified against CHED-linked school records", s:"green", label:"Verified"},
+        {n:"Transcript of Records (TOR)", d:"Verified against CHED-linked school records", s:"green", label:"Verified"},
+      ]
+    : [
+        {n:"Form 137 (SHS / High School Permanent Record)", d:"Verified against DepEd LIS records", s:"green", label:"Verified"},
+      ];
+  const eduDocsHtml = eduDocs.map(d=>`
+    <div class="doc-row" style="cursor:default">
+      <div class="doc-ic">${ICON.file.replace('viewBox','width="19" height="19" style="color:#1651D0" viewBox')}</div>
+      <div style="flex:1">
+        <div class="doc-name">${d.n}</div>
+        <div class="doc-date">${d.d}</div>
+      </div>
+      <span class="chip ${d.s}">${d.label}</span>
+    </div>`).join('');
+  return `
+  ${topbar('E-Credentials','Academic & contract verification','egradhome')}
+
+  <div class="section-title" style="padding-top:14px">Academic Credential Verification</div>
+  <div class="section-sub">Required document depends on the applicant's education level</div>
+  <div class="toggle-pill">
+    <div class="${state.eduLevel==='college'?'active':''}" onclick="setEduLevel('college')">College Level</div>
+    <div class="${state.eduLevel==='shs'?'active':''}" onclick="setEduLevel('shs')">SHS / High School</div>
+  </div>
+  <div class="section-sub">${state.eduLevel==='college'? 'College applicants are verified via Diploma & Transcript of Records (TOR)' : 'SHS and High School applicants are verified via Form 137'}</div>
+  <div style="padding-top:12px">${eduDocsHtml}</div>
+
+  <div class="section-title" style="padding-top:22px">Employment Contract Review</div>
+  <div class="section-sub">AI flags unfair clauses before you sign</div>
+  <div class="toggle-pill">
+    <div class="${state.contractMode==='employer'?'active':''}" onclick="setContractMode('employer')">Employer View</div>
+    <div class="${state.contractMode==='employee'?'active':''}" onclick="setContractMode('employee')">Employee View</div>
+  </div>
+  <div class="contract-box">
+    <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px">${state.contractMode==='employer'? 'Paste offer/contract for AI compliance check':'Contract shared by employer for your review'}</div>
+    <textarea readonly>${sample}</textarea>
+    <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="runReview()">${ICON.sparkle.replace('viewBox','width="15" height="15" style="vertical-align:-2px;margin-right:4px" viewBox')}Run AI Clause Review</button>
+  </div>
+  ${resultsHtml}`;
+},
+
+jobhistory(){
+  if(state.history.length===0){
+    return `
+    ${topbar('Job History','Your work record','egradhome')}
+    <div class="empty-state">
+      <div class="em-ic">${ICON.clock.replace('viewBox','width="34" height="34" style="color:#1651D0" viewBox')}</div>
+      <h3>No job history yet</h3>
+      <p>Once you're hired through eGrad, roles will appear here automatically — with employer ratings that build your credibility profile.</p>
+      <button class="btn btn-primary" onclick="go('jobmatch')">Start Job Matching</button>
+    </div>`;
+  }
+  const rows = state.history.map(h=>`
+    <div class="history-card">
+      <div class="job-top" style="margin-bottom:2px">
+        <div class="job-logo">${h.logo}</div>
+        <div>
+          <div class="job-role">${h.role}</div>
+          <div class="job-company">${h.company} · ${h.dates}</div>
+        </div>
+        <div class="match-badge" style="background:var(--amber-light);color:#B87700">★ ${h.rating.toFixed(1)}</div>
+      </div>
+      <div class="hist-quote">"${h.review}"</div>
+    </div>`).join('');
+  return `
+  ${topbar('Job History','Your work record','egradhome')}
+  <div class="section-sub" style="padding-top:12px">Auto-populated after employer confirmation</div>
+  <div style="padding-top:14px">${rows}</div>`;
+},
+
+credibility(){
+  const avg = credAverage();
+  const pct = Math.round((avg/5)*100) || 0;
+  return `
+  ${topbar('Credibility Profile','Built from verified work history','egradhome')}
+  <div class="cred-hero">
+    <div class="cred-big-ring" style="--pct:${pct}"><div><span class="num">${avg>0? avg.toFixed(1):'–'}</span><span class="of5">out of 5.0</span></div></div>
+    <div style="font-size:12.5px;color:var(--muted);font-weight:600">${state.history.length>0? `Based on ${state.history.length} completed role${state.history.length===1?'':'s'}`:'Complete your first role to unlock a rating'}</div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="n">${state.history.length}</div><div class="l">Jobs<br>Completed</div></div>
+    <div class="stat-box"><div class="n">${state.history.length}</div><div class="l">Employer<br>Recommendations</div></div>
+    <div class="stat-box"><div class="n">4</div><div class="l">Verified<br>Documents</div></div>
+  </div>
+  <div class="section-title">Badges</div>
+  <div class="badge-row">
+    <div class="badge-pill">🎓 eGrad Verified</div>
+    <div class="badge-pill" style="opacity:${state.history.length>0?1:.4}">⭐ Reliable Worker</div>
+    <div class="badge-pill" style="opacity:${state.history.length>0?1:.4}">🚀 Fast Riser</div>
+    <div class="badge-pill" style="opacity:${state.history.length>1?1:.4}">🤝 Repeat Hire</div>
+  </div>
+  <div class="px" style="padding-bottom:24px">
+    <button class="btn btn-ghost btn-block" onclick="go('egradhome')">Back to eGrad Home</button>
+  </div>`;
+},
+};
+
+/* ---------------- helpers ---------------- */
+function iconItem(name,label,badge,onclick){
+  return `<div class="icon-item" onclick="${onclick||''}">
+    <div class="icon-circle" style="color:var(--blue)">${ICON[name].replace('viewBox','width="24" height="24" viewBox')}</div>
+    <span>${label}</span>
+    ${badge? '<div class="new-badge">NEW</div>':''}
+  </div>`;
+}
+function topbar(title,sub,backTo){
+  return `<div class="topbar">
+    <div class="back-btn" onclick="goBack()">${ICON.back.replace('viewBox','width="17" height="17" style="color:#132049" viewBox')}</div>
+    <div><div class="topbar-title">${title}</div><div class="topbar-sub">${sub}</div></div>
+  </div>`;
+}
+function bottomNav(active){
+  return `<div class="bottom-nav">
+    <div class="nav-item ${active==='home'?'active':''}" onclick="go('superhome')">${ICON.home.replace('viewBox','width="20" height="20" viewBox')}<span>Home</span></div>
+    <div class="nav-item ${active==='api'?'active':''}" onclick="go('apihub')">${ICON.scan.replace('viewBox','width="20" height="20" viewBox')}<span>APIs</span></div>
+    <div class="nav-center" onclick="go('egradhome')">${ICON.idcard.replace('viewBox','width="22" height="22" style="color:#fff" viewBox')}</div>
+    <div class="nav-item ${active==='history'?'active':''}" onclick="go('jobhistory')">${ICON.clock.replace('viewBox','width="20" height="20" viewBox')}<span>History</span></div>
+    <div class="nav-item ${active==='account'?'active':''}" onclick="go('credibility')">${ICON.grid.replace('viewBox','width="20" height="20" viewBox')}<span>Account</span></div>
+  </div>`;
+}
+function credAverage(){
+  if(state.history.length===0) return 0;
+  return state.history.reduce((a,h)=>a+h.rating,0)/state.history.length;
+}
+
+/* ---------------- interactions ---------------- */
+function handleMpin(i){
+  const box=document.getElementById('mpin'+i);
+  if(box.value){
+    box.value = box.value.replace(/[^0-9]/g,'').slice(0,1);
+    if(i<5){ document.getElementById('mpin'+(i+1)).focus(); }
+  }
+}
+function handleMpinKey(e,i){
+  if(e.key==='Backspace' && !e.target.value && i>0){
+    document.getElementById('mpin'+(i-1)).focus();
+  }
+}
+function clearMpin(){
+  [0,1,2,3,4,5].forEach(n=>document.getElementById('mpin'+n).value='');
+  document.getElementById('mpin0').focus();
+}
+
+function lockedTap(){ showToast('Upload your CV first to unlock Job Matching'); go('cvupload'); }
+
+function simulateUpload(){
+  document.getElementById('cvFileInput')?.click();
+}
+function handleCvUpload(event){
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  state.cvUploaded = true;
+  state.fileName = file.name;
+  state.cvReviewResult = null;
+  state.cvTextContent = '';
+
+  const extension = file.name.toLowerCase().slice(file.name.lastIndexOf('.') + 1);
+  if(extension === 'txt' || file.type === 'text/plain'){
+    const reader = new FileReader();
+    reader.onload = e => {
+      state.cvTextContent = String(e.target.result || '');
+      render('cvupload');
+      showToast(`Loaded text resume for review`);
+    };
+    reader.onerror = () => {
+      state.cvTextContent = '';
+      render('cvupload');
+      showToast('Unable to read the resume text');
+    };
+    reader.readAsText(file);
+  } else {
+    render('cvupload');
+    showToast(`Selected ${file.name}. Text parsing works for .txt resumes.`);
+  }
+}
+function reviewCv(){
+  if(!state.cvUploaded){ showToast('Please upload your CV first'); return; }
+  const fileName = state.fileName || 'your CV';
+  if(state.cvTextContent){
+    const skills = extractSkillsFromText(state.cvTextContent);
+    state.cvReviewResult = `Your CV ${fileName} has been reviewed. ${skills.length ? `Detected keywords: ${skills.join(', ')}.` : 'No common resume keywords were detected automatically.'}`;
+  } else {
+    state.cvReviewResult = `Review completed for ${fileName}. Text parsing is available for plain text (.txt) resumes only in this prototype.`;
+  }
+  showToast('CV review complete');
+  render('cvupload');
+}
+function saveAndUseCv(){
+  if(!state.cvUploaded){ showToast('No CV to use'); return; }
+  const name = state.fileName || 'CV';
+  const text = state.cvTextContent || '';
+  const skills = text ? extractSkillsFromText(text) : [];
+  const id = Date.now();
+  const cvObj = { id, name, text, review: state.cvReviewResult || '', skills, created: new Date().toISOString() };
+  state.savedCVs = state.savedCVs || [];
+  state.savedCVs.push(cvObj);
+  state.selectedSavedCvId = id;
+  // persist
+  try{ localStorage.setItem('egrad_saved_cvs', JSON.stringify(state.savedCVs)); }catch(e){}
+  // ensure downstream flows use saved text
+  if(text) state.cvTextContent = text;
+  showToast('CV saved and applied for job matching');
+  go('jobmatch');
+}
+function confirmCv(){
+  showToast('CV uploaded — Job Matching unlocked!');
+  go('egradhome', false); navStack[navStack.length-1]='egradhome';
+}
+
+function persistSavedCVs(){
+  try{ localStorage.setItem('egrad_saved_cvs', JSON.stringify(state.savedCVs || [])); }catch(e){}
+}
+function loadSavedCVs(){
+  try{
+    const raw = localStorage.getItem('egrad_saved_cvs');
+    if(raw){ state.savedCVs = JSON.parse(raw) || []; }
+  }catch(e){ state.savedCVs = state.savedCVs || []; }
+}
+function selectSavedCv(id){
+  const cv = (state.savedCVs||[]).find(c=>c.id===id);
+  if(!cv){ showToast('Saved CV not found'); return; }
+  state.selectedSavedCvId = id;
+  state.cvTextContent = cv.text || '';
+  showToast(`Using saved CV: ${cv.name}`);
+  go('jobmatch');
+}
+function deleteSavedCv(id){
+  state.savedCVs = (state.savedCVs||[]).filter(c=>c.id!==id);
+  persistSavedCVs();
+  showToast('Saved CV deleted');
+  render('docwallet');
+}
+
+function applyJob(id){
+  const j=state.jobs.find(x=>x.id===id);
+  j.applied=true;
+  render('jobmatch');
+  showToast(`Application sent to ${j.company}!`);
+}
+function openHireModal(id){
+  state.pendingJobId=id;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function decideHire(hired){
+  document.getElementById('modalOverlay').classList.remove('show');
+  const j=state.jobs.find(x=>x.id===state.pendingJobId);
+  if(!j) return;
+  if(hired){
+    state.history.unshift({
+      role:j.role, company:j.company, logo:j.logo,
+      rating:(Math.round((4.4+Math.random()*0.6)*10)/10),
+      dates:"Jul 2026 – Present",
+      review:"Dependable, detail-oriented, and quick to learn — a strong addition to the team."
+    });
+    showToast(`Hired! Added to your Job History 🎉`);
+    go('jobhistory');
+  } else {
+    showToast('No offer this time — keep applying!');
+    render('jobmatch');
+  }
+}
+
+function requestBarangayCert(){
+  state.barangayCert='processing';
+  render('docwallet');
+  showToast('Certification requested — visit your Barangay Hall or wait for processing');
+}
+function releaseBarangayCert(){
+  state.barangayCert='released';
+  render('docwallet');
+  showToast('Certification released! Pre-employment documents unlocked 🎉');
+}
+
+function setEduLevel(level){ state.eduLevel=level; render('econtract'); }
+function setContractMode(m){ state.contractMode=m; state.reviewed=false; render('econtract'); }
+function runReview(){ state.reviewed=true; render('econtract'); }
+
+function updateApiBase(value){ state.apiBase = value.trim(); }
+function updateApiAccessCode(value){ state.apiAccessCode = value.trim(); }
+function updateApiBearerToken(value){ state.apiBearerToken = value.trim(); }
+function updateSsoExchangeCode(value){ state.ssoExchangeCode = value.trim(); }
+function updateSsoScope(value){ state.ssoScope = value.trim(); }
+function updateSsoPartnerCode(value){ state.ssoPartnerCode = value.trim(); }
+function updateSsoPartnerSecret(value){ state.ssoPartnerSecret = value.trim(); }
+function runApi(key){
+  const ep = API_ENDPOINTS[key];
+  if(!ep){ showToast('Unknown API endpoint'); return; }
+  if(!state.apiBase){ showToast('Set the API base URL first'); return; }
+  if(ep.requiresAccessCode && !state.apiAccessCode){ showToast('Enter your access code to request a token'); return; }
+
+  const url = state.apiBase.replace(/\/+$|$/, '') + ep.path;
+  let requestBody = ep.body ? {...ep.body} : null;
+  if(key==='token'){
+    requestBody = { access_code: state.apiAccessCode };
+  }
+  if(key==='ssoToken'){
+    requestBody = {
+      exchange_code: state.ssoExchangeCode,
+      scope: state.ssoScope,
+      partner_code: state.ssoPartnerCode,
+      partner_secret: state.ssoPartnerSecret,
+    };
+  }
+  if(key==='aiAssist'){
+    requestBody = {
+      prompt: 'Generate job matching recommendations from the uploaded CV content.',
+      cv: state.cvTextContent || '',
+      mode: 'job_matching',
+      options: { result_type: 'job_match' }
+    };
+  }
+
+  const headers = {'Content-Type':'application/json'};
+  if(state.apiBearerToken) headers.Authorization = `Bearer ${state.apiBearerToken}`;
+
+  state.apiLastResponse = { request:{url, method:ep.method, headers, body:requestBody} };
+  render('apihub');
+
+  fetchApi(url, ep.method, requestBody, headers)
+    .then(result => {
+      state.apiLastResponse.response = result;
+      render('apihub');
+      showToast(`${ep.title} completed`);
+    })
+    .catch(err => {
+      state.apiLastResponse.error = err.message || String(err);
+      render('apihub');
+      showToast(`${ep.title} failed`);
+    });
+}
+async function fetchApi(url, method, body, headers={}){
+  const init = { method, headers:{'Content-Type':'application/json', ...headers} };
+  if(body) init.body = JSON.stringify(body);
+  const response = await fetch(url, init);
+  const text = await response.text();
+  let payload;
+  try{ payload = JSON.parse(text); } catch(e){ payload = text; }
+  if(!response.ok) throw new Error(`${response.status} ${response.statusText} ${typeof payload==='string' ? payload : JSON.stringify(payload)}`);
+  return { status: response.status, statusText: response.statusText, data: payload };
+}
+function extractSkillsFromText(text){
+  const keywords = ['javascript','python','java','react','angular','sql','node','excel','powerpoint','communication','project management','customer service','design','marketing','finance','analytics','leadership','teamwork','problem solving','data analysis','cloud','aws','azure','devops'];
+  const normalized = text.toLowerCase().replace(/[^a-z0-9\s]/g,' ');
+  const found = [];
+  for(const keyword of keywords){
+    const regex = new RegExp(`\\b${keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&')}\\b`,'i');
+    if(regex.test(normalized)) found.push(keyword);
+  }
+  return [...new Set(found)].slice(0, 8);
+}
+function escapeHtml(value){ return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+/* ---------------- init ---------------- */
+loadSavedCVs();
+render('login');
+</script>
+</body>
+</html>
