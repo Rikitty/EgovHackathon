@@ -1,0 +1,2 @@
+[functions.egov-sso]
+verify_jwt = true
